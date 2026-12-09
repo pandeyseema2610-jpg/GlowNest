@@ -1,605 +1,647 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GlowNest - Beauty & Cosmetics</title>
-
-
-
-
-
-
-
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W88DV685"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-
-
-  
-
-
-
-
-
-
-
-
-  
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-
-
-
-
-
-
-
-
-
-
-    
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
+:root{--bg:#f2e1db;--soft:#fdf6f3;--ink:#2a1c1e;--mut:#65504f;--rose:#b5606a;--rose-d:#8f4650;--deep:#3a2528;--line:#dcc0ba}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink)}
+body.lock{overflow:hidden}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--rose-d);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
-html {
-    scroll-behavior: smooth;
-}
+/* pages */
+.page{display:none}
+.page.on{display:block;animation:fade .45s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
 
-body {
-    background: #fffaf8;
-    color: #333;
-}
+/* header */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--rose-d);z-index:300}
+header{background:#fff;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #3a252818;position:sticky;top:0;z-index:100;transition:padding .3s}
+header.small{padding:9px 7%}
+.logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--rose);text-decoration:none}
+nav a{text-decoration:none;color:var(--ink);font-weight:500;margin:0 14px;font-size:14px;position:relative;padding-bottom:3px}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--rose);transition:width .3s}
+nav a:hover,nav a.active{color:var(--rose-d)}
+nav a:hover::after,nav a.active::after{width:100%}
+.actions{display:flex;gap:10px;align-items:center}
 
-header {
-    background: white;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 10px #00000010;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
+/* buttons */
+.btn,.cart,.add-btn,.ghost{background:var(--rose);color:#fff;padding:13px 28px;border:none;text-decoration:none;display:inline-block;border-radius:4px;cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.cart{padding:10px 17px;border-radius:20px}
+.btn:hover,.cart:hover,.add-btn:hover,.ghost:hover{background:var(--rose-d);transform:translateY(-2px);box-shadow:0 8px 18px #8f465045}
+.btn:active,.cart:active,.add-btn:active,.ghost:active{transform:scale(.97)}
+.ghost{background:transparent;color:var(--rose-d);border:1.5px solid var(--rose);padding:9px 18px;border-radius:20px}
+.ghost:hover{color:#fff}
+.btn.light{background:#fff;color:var(--rose-d)}.btn.light:hover{background:#f6e7e3}
+.sm{padding:7px 14px;font-size:13px}
+.ripple{position:absolute;border-radius:50%;background:#ffffff66;transform:scale(0);animation:rp .6s linear;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
 
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    font-weight: bold;
-    color: #c47d83;
-}
+/* hero + banners */
+.hero{min-height:560px;background:linear-gradient(100deg,#efc6c0 40%,#d9959a);display:flex;align-items:center;justify-content:space-around;padding:50px 8%;gap:30px;overflow:hidden}
+.hero-content{max-width:520px}
+.hero-content h1{font-family:'Playfair Display',serif;font-size:55px;color:var(--deep);margin-bottom:20px;line-height:1.15}
+.hero-content p{color:#4d3a3c;line-height:1.8;margin-bottom:25px}
+.hero img{width:43%;max-height:420px;object-fit:cover;border-radius:12px;box-shadow:0 24px 44px #3a252840;will-change:transform}
+.page-hero{background:linear-gradient(100deg,#efc6c0,#d9959a);padding:56px 8%;text-align:center}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:44px;color:var(--deep)}
+.page-hero p{color:#4d3a3c;margin-top:8px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-bottom:1px solid var(--line)}
+.perks div{padding:18px;text-align:center;font-size:14px;color:var(--mut);border-right:1px solid var(--line)}
+.perks div:last-child{border:none}.perks b{display:block;color:var(--deep)}
 
-nav a {
-    text-decoration: none;
-    color: #444;
-    margin: 0 15px;
-    font-size: 14px;
-}
+section{padding:65px 7%}
+section.light{background:var(--soft)}
+section.dark{background:var(--deep);color:#f6e7e3}
+section.dark h2{color:#fff}section.dark .section-title p{color:#e3c9c5}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-family:'Playfair Display',serif;font-size:38px;color:var(--deep)}
+.section-title p{color:var(--mut);margin-top:10px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
 
-nav a:hover {
-    color: #c47d83;
-}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.category{position:relative;overflow:hidden;border-radius:10px;height:260px;display:block;box-shadow:0 6px 18px #3a252826}
+.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.category:hover img{transform:scale(1.1)}
+.category h3{position:absolute;bottom:15px;left:10px;right:10px;text-align:center;background:#fff;padding:12px;border-radius:5px;color:var(--deep);transition:background .3s,color .3s}
+.category:hover h3{background:var(--rose);color:#fff}
 
-.cart {
-    background: #c47d83;
-    color: white;
-    padding: 10px 17px;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-}
+/* shop */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 16px;border-radius:20px;border:1.5px solid var(--rose);background:#fff;color:var(--rose-d);cursor:pointer;font-size:13px;font-weight:500;transition:.25s}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--rose);color:#fff}
+.tools{display:flex;gap:10px}
+input,select,textarea{padding:11px 13px;border:1px solid #c9aaa4;border-radius:4px;outline:none;background:#fff;transition:border-color .25s,box-shadow .25s;width:100%;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px #b5606a30}
+.tools input{width:210px}.tools select{width:auto}
+.count{color:var(--mut);font-size:13px;margin-bottom:14px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 4px 16px #3a25281a;transition:.3s;position:relative;animation:pop .4s both}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.product:hover{transform:translateY(-7px);box-shadow:0 16px 30px #8f465040}
+.product img{width:100%;height:230px;object-fit:cover}
+.product-info{padding:17px}
+.product-info h3{font-family:'Playfair Display',serif;margin-bottom:6px;color:var(--deep)}
+.product-info p{color:var(--mut);font-size:13px}
+.price{color:var(--rose-d);font-weight:700;margin:12px 0}
+.add-btn{width:100%;padding:11px}
+.heart{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:none;background:#fff;cursor:pointer;font-size:18px;color:var(--rose-d);box-shadow:0 2px 8px #0003;transition:transform .25s}
+.heart:hover{transform:scale(1.15)}
+.heart.on{background:var(--rose);color:#fff}
+.tag{position:absolute;top:10px;left:10px;background:var(--deep);color:#fff;font-size:11px;padding:4px 10px;border-radius:20px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
 
-.hero {
-    min-height: 550px;
-    background: linear-gradient(90deg, #f8e5e2 45%, #f1d2ce);
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding: 50px 8%;
-    gap: 30px;
-}
+/* about */
+.split{display:flex;align-items:center;gap:45px}
+.split img.pic{width:46%;border-radius:10px;box-shadow:0 14px 34px #3a252838}
+.split h2{font-family:'Playfair Display',serif;font-size:36px;margin-bottom:16px;color:var(--deep)}
+.split p{line-height:1.9;color:var(--mut);margin-bottom:12px}
+.owner{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:36px;box-shadow:0 10px 30px #3a252824;max-width:950px;margin:auto}
+.owner img{width:260px;height:260px;border-radius:50%;object-fit:cover;border:6px solid var(--rose);box-shadow:0 10px 26px #8f465055;margin:auto;display:block}
+.owner h3{font-family:'Playfair Display',serif;font-size:30px;color:var(--deep)}
+.owner .role{color:var(--rose-d);font-weight:600;margin:4px 0 14px}
+.owner p{line-height:1.9;color:var(--mut)}
+.facts{list-style:none;margin-top:16px;font-size:14px;color:var(--ink)}
+.facts li{padding:6px 0;border-top:1px solid var(--line)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.values .card h3{font-size:19px}
+.stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin:10px 0 30px}
+.stats div{text-align:center;color:#e3c9c5}
+.stats b{display:block;font-family:'Playfair Display',serif;font-size:42px;color:#fff}
 
-.hero-content {
-    max-width: 500px;
-}
+/* cards + forms */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.card{background:#fff;border:1px solid var(--line);padding:26px;border-radius:10px;box-shadow:0 4px 16px #3a25281a}
+.card h3{font-family:'Playfair Display',serif;margin-bottom:6px;color:var(--deep);font-size:22px}
+.card p.sub{color:var(--mut);font-size:13px;margin-bottom:14px;line-height:1.6}
+.card input,.card textarea,.card select{margin-bottom:10px}
+.nl{display:flex;gap:10px;max-width:640px;margin:auto;flex-wrap:wrap}
+.nl input{flex:1;min-width:180px}
 
-.hero-content h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 55px;
-    color: #573e40;
-    margin-bottom: 20px;
-}
+footer{background:#241719;color:#fff;padding:45px 7% 25px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:30px;margin-bottom:26px}
+footer p,footer a{color:#e3c9c5;font-size:13px;line-height:1.9;text-decoration:none;display:block}
+footer a:hover{color:#fff}
+footer h4{margin-bottom:8px;font-family:'Playfair Display',serif}
+.copy{border-top:1px solid #ffffff26;padding-top:16px;text-align:center}
 
-.hero-content p {
-    color: #705f60;
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
+/* overlays */
+.shade{position:fixed;inset:0;background:#241719b3;z-index:200;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;justify-content:center;padding:16px}
+.shade.open{opacity:1;pointer-events:auto}
+.box{background:#fff;border-radius:12px;padding:28px;width:100%;max-width:460px;max-height:92vh;overflow:auto;transform:translateY(24px) scale(.97);transition:transform .35s}
+.shade.open .box{transform:none}
+.box h2,.panel h2{font-family:'Playfair Display',serif;color:var(--deep);margin-bottom:14px}
+.box label,.panel label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+.x{float:right;background:none;border:none;font-size:26px;cursor:pointer;color:var(--mut);line-height:1}
+.x:hover{color:var(--rose-d)}
+.drawer{justify-content:flex-end;padding:0}
+.drawer .box{height:100vh;max-height:100vh;border-radius:12px 0 0 12px;transform:translateX(100%);max-width:400px;display:flex;flex-direction:column}
+.drawer.open .box{transform:none}
+.items{flex:1;overflow:auto}
+.line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img{width:56px;height:56px;border-radius:6px;object-fit:cover}
+.line .m{flex:1;font-size:14px}.line small{color:var(--rose-d);font-weight:600}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:24px;height:24px;border-radius:50%;border:1px solid var(--rose);background:#fff;color:var(--rose-d);cursor:pointer;transition:.2s}
+.qty button:hover{background:var(--rose);color:#fff}
+.sum{padding-top:14px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;margin:4px 0}
+.sum .t{font-weight:600;font-size:17px;color:var(--deep)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.pay label{border:1.5px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;margin:0;color:var(--deep);transition:.25s;display:flex;gap:8px;align-items:center}
+.pay label:hover{border-color:var(--rose);transform:translateY(-2px)}
+.pay input{width:auto;margin:0;accent-color:var(--rose)}
+.pay label:has(input:checked){border-color:var(--rose);background:#f9e8e5}
+.row{display:flex;gap:10px}
 
-.btn {
-    background: #c47d83;
-    color: white;
-    padding: 13px 28px;
-    border: none;
-    text-decoration: none;
-    display: inline-block;
-    border-radius: 4px;
-    cursor: pointer;
-}
+/* dashboard */
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;max-width:1000px;margin:0 auto;box-shadow:0 6px 22px #3a25281f}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{background:none;border:none;padding:10px 14px;cursor:pointer;color:var(--mut);font-weight:500;border-bottom:2px solid transparent;transition:.2s}
+.tabs button:hover{color:var(--rose-d)}.tabs button.on{color:var(--rose-d);border-color:var(--rose)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#f9e8e5;border-radius:8px;padding:14px;color:var(--mut)}.kpi b{display:block;font-size:22px;color:var(--rose-d);font-family:'Playfair Display',serif}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut)}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;background:#f1d8d3;color:var(--deep)}
+.pill.ok{background:#d5eedd;color:#1f5a33}
+.note{background:#f9e8e5;border-radius:6px;padding:10px;font-size:12px;color:var(--mut);margin:10px 0}
+.reply{background:#f1d8d3;border-radius:6px;padding:8px 10px;margin-top:6px;font-size:13px}
+.msg{font-size:13px;color:#b3261e;min-height:18px;margin-top:6px}
+.spin{width:38px;height:38px;border:4px solid var(--line);border-top-color:var(--rose);border-radius:50%;animation:sp .8s linear infinite;margin:20px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.center{text-align:center}
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:var(--deep);color:#fff;padding:12px 20px;border-radius:30px;font-size:14px;box-shadow:0 8px 20px #0004;animation:tin .35s both}
+@keyframes tin{from{opacity:0;transform:translateY(16px)}}
+#top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:none;background:var(--rose);color:#fff;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;z-index:90}
+#top.show{opacity:1;pointer-events:auto;transform:none}
+#top:hover{background:var(--rose-d)}
 
-.btn:hover {
-    background: #a65f68;
-}
-
-.hero img {
-    width: 43%;
-    max-height: 420px;
-    object-fit: cover;
-    border-radius: 12px;
-}
-
-section {
-    padding: 65px 7%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.section-title h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 38px;
-    color: #563d40;
-}
-
-.section-title p {
-    color: #888;
-    margin-top: 10px;
-}
-
-.categories {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.category {
-    position: relative;
-    overflow: hidden;
-    border-radius: 10px;
-    height: 260px;
-    cursor: pointer;
-}
-
-.category img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: .4s;
-}
-
-.category:hover img {
-    transform: scale(1.1);
-}
-
-.category h3 {
-    position: absolute;
-    bottom: 15px;
-    left: 10px;
-    right: 10px;
-    text-align: center;
-    background: white;
-    padding: 12px;
-    border-radius: 5px;
-    color: #6a4449;
-}
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.product {
-    background: white;
-    border-radius: 9px;
-    overflow: hidden;
-    box-shadow: 0 3px 15px #0000000c;
-    transition: .3s;
-}
-
-.product:hover {
-    transform: translateY(-7px);
-}
-
-.product img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-}
-
-.product-info {
-    padding: 17px;
-}
-
-.product-info h3 {
-    font-family: 'Playfair Display', serif;
-    margin-bottom: 8px;
-}
-
-.product-info p {
-    color: #888;
-    font-size: 13px;
-}
-
-.price {
-    color: #c47d83;
-    font-weight: bold;
-    margin: 12px 0;
-}
-
-.add-btn {
-    width: 100%;
-    padding: 11px;
-    background: #c47d83;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.add-btn:hover {
-    background: #a65f68;
-}
-
-.about {
-    background: #f5e6e2;
-    display: flex;
-    align-items: center;
-    gap: 45px;
-}
-
-.about img {
-    width: 45%;
-    border-radius: 10px;
-}
-
-.about-content h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 38px;
-    margin-bottom: 18px;
-    color: #563d40;
-}
-
-.about-content p {
-    line-height: 1.9;
-    color: #756466;
-}
-
-.newsletter {
-    text-align: center;
-    background: #fff0ed;
-}
-
-.newsletter input {
-    width: 280px;
-    padding: 13px;
-    border: 1px solid #ddd;
-    outline: none;
-    margin-top: 20px;
-}
-
-.newsletter button {
-    padding: 13px 20px;
-    border: none;
-    background: #c47d83;
-    color: white;
-    cursor: pointer;
-}
-
-footer {
-    background: #302526;
-    color: white;
-    padding: 35px 7%;
-    text-align: center;
-}
-
-footer p {
-    color: #d5c5c5;
-    margin-top: 12px;
-    font-size: 13px;
-}
-
-@media(max-width: 900px) {
-    .categories, .products {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .hero img {
-        width: 45%;
-    }
-
-    nav a {
-        margin: 0 7px;
-    }
-}
-
-@media(max-width: 600px) {
-    header {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    nav {
-        width: 100%;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    nav a {
-        margin: 0;
-    }
-
-    .hero, .about {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .hero-content h1 {
-        font-size: 40px;
-    }
-
-    .hero img, .about img {
-        width: 100%;
-    }
-
-    .categories, .products {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .category {
-        height: 180px;
-    }
-
-    .product img {
-        height: 160px;
-    }
-
-    .section-title h2 {
-        font-size: 30px;
-    }
-
-    .newsletter input {
-        width: 100%;
-    }
+@media(max-width:900px){.categories,.products{grid-template-columns:repeat(2,1fr)}.hero img{width:45%}nav a{margin:0 7px}.contact,.values,.fgrid{grid-template-columns:1fr}.owner{grid-template-columns:1fr;text-align:center}}
+@media(max-width:600px){
+header{flex-wrap:wrap;gap:12px}
+nav{width:100%;display:flex;flex-wrap:wrap;gap:10px;order:3}nav a{margin:0}
+.hero,.split{flex-direction:column;text-align:center}
+.hero-content h1{font-size:40px}
+.hero img,.split img.pic{width:100%}
+.categories,.products{gap:12px}
+.category{height:180px}.product img{height:160px}
+.section-title h2{font-size:30px}
+.tools{width:100%}.tools input{flex:1;width:auto}
+.pay{grid-template-columns:1fr}.perks{grid-template-columns:1fr}.perks div{border-right:none;border-bottom:1px solid var(--line)}
 }
 </style>
 </head>
-
 <body>
+<div id="progress"></div>
 
-<header>
-    <div class="logo">GlowNest.</div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#categories">Categories</a>
-        <a href="#products">Products</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <button class="cart">
-        🛍 Cart (<span id="cartCount">0</span>)
-    </button>
+<header id="hdr">
+  <a class="logo" href="#/home">GlowNest.</a>
+  <nav id="nav">
+    <a href="#/home" data-r="home">Home</a>
+    <a href="#/shop" data-r="shop">Shop</a>
+    <a href="#/about" data-r="about">About</a>
+    <a href="#/contact" data-r="contact">Contact</a>
+    <a href="#/account" data-r="account" id="acctLink" style="display:none">My account</a>
+  </nav>
+  <div class="actions">
+    <button class="ghost sm" id="acctBtn">Login</button>
+    <button class="cart" id="cartBtn">🛍 Cart (<span id="cartCount">0</span>)</button>
+  </div>
 </header>
 
-<!-- HOME -->
-<div class="hero" id="home">
+<!-- ================= HOME ================= -->
+<main class="page" id="p-home">
+  <div class="hero">
     <div class="hero-content">
-        <h1>Discover Your Natural Glow</h1>
-        <p>
-            Explore beautiful cosmetics, skincare, jewellery
-            and sun protection products. Make every day
-            special with GlowNest.
-        </p>
-        <a href="#products" class="btn">Shop Now</a>
+      <h1>Discover Your Natural Glow</h1>
+      <p>Explore beautiful cosmetics, skincare, jewellery and sun protection products. Make every day special with GlowNest.</p>
+      <a href="#/shop" class="btn">Shop Now</a>
     </div>
-
-    <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=900" alt="Beauty products">
-</div>
-
-<!-- CATEGORIES -->
-<section id="categories">
-    <div class="section-title">
-        <h2>Our Categories</h2>
-        <p>Explore beauty products for every occasion</p>
-    </div>
-
+    <img id="heroImg" src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=900" data-cat="Skincare" alt="Beauty products">
+  </div>
+  <div class="perks">
+    <div><b>Free delivery</b>On orders over Rs. 2,000</div>
+    <div><b>Secure payment</b>eSewa, Khalti, card or cash</div>
+    <div><b>Hand-picked</b>Products we use ourselves</div>
+  </div>
+  <section class="light">
+    <div class="section-title reveal"><h2>Our Categories</h2><p>Explore beauty products for every occasion</p></div>
     <div class="categories">
-
-        <div class="category">
-            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600" alt="Skincare">
-            <h3>Skincare</h3>
-        </div>
-
-        <div class="category">
-            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600" alt="Jewellery">
-            <h3>Jewellery</h3>
-        </div>
-
-        <div class="category">
-            <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600" alt="Sunscreen">
-            <h3>Sunscreen</h3>
-        </div>
-
-        <div class="category">
-            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Makeup">
-            <h3>Makeup</h3>
-        </div>
-
+      <a class="category" href="#/shop/Skincare"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600" alt="Skincare"><h3>Skincare</h3></a>
+      <a class="category" href="#/shop/Jewellery"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600" alt="Jewellery"><h3>Jewellery</h3></a>
+      <a class="category" href="#/shop/Sunscreen"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600" alt="Sunscreen"><h3>Sunscreen</h3></a>
+      <a class="category" href="#/shop/Makeup"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Makeup"><h3>Makeup</h3></a>
     </div>
-</section>
-
-<!-- PRODUCTS -->
-<section id="products">
-    <div class="section-title">
-        <h2>Our Best Products</h2>
-        <p>Choose your favourite beauty essentials</p>
+  </section>
+  <section>
+    <div class="section-title reveal"><h2>Our Best Products</h2><p>Choose your favourite beauty essentials</p></div>
+    <div class="products" id="featured"></div>
+    <p class="center" style="margin-top:34px"><a class="btn" href="#/shop">View all products</a></p>
+  </section>
+  <section class="dark">
+    <div class="section-title reveal"><h2>Join Our Beauty Club</h2><p>Subscribe for updates, offers and new arrivals.</p></div>
+    <div class="stats reveal">
+      <div><b data-n="1200">0</b>Happy customers</div><div><b data-n="12">0</b>Products</div><div><b data-n="48">0</b>Hour delivery</div>
     </div>
-
-    <div class="products">
-
-        <div class="product">
-            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600" alt="Face serum">
-            <div class="product-info">
-                <h3>Face Serum</h3>
-                <p>Hydrating skincare serum</p>
-                <div class="price">Rs. 850</div>
-                <button class="add-btn">Add to Cart</button>
-            </div>
-        </div>
-
-        <div class="product">
-            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600" alt="Gold jewellery">
-            <div class="product-info">
-                <h3>Golden Earrings</h3>
-                <p>Elegant fashion jewellery</p>
-                <div class="price">Rs. 1200</div>
-                <button class="add-btn">Add to Cart</button>
-            </div>
-        </div>
-
-        <div class="product">
-            <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600" alt="Sunscreen">
-            <div class="product-info">
-                <h3>Sun Cream SPF 50</h3>
-                <p>Daily sun protection</p>
-                <div class="price">Rs. 650</div>
-                <button class="add-btn">Add to Cart</button>
-            </div>
-        </div>
-
-        <div class="product">
-            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Makeup kit">
-            <div class="product-info">
-                <h3>Makeup Kit</h3>
-                <p>Beautiful makeup collection</p>
-                <div class="price">Rs. 1500</div>
-                <button class="add-btn">Add to Cart</button>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-
-    <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=900" alt="GlowNest collection">
-
-    <div class="about-content">
-        <h2>Welcome to GlowNest</h2>
-
-        <p>
-            GlowNest is your favourite destination for beauty
-            and self-care. We bring together skincare,
-            cosmetics, sunscreen and stylish jewellery
-            in one beautiful place.
-
-            Our mission is to help everyone feel confident,
-            beautiful and special every day.
-        </p>
-
-        <br>
-        <a href="#products" class="btn">Explore Products</a>
-    </div>
-
-</section>
-
-<!-- NEWSLETTER -->
-<section class="newsletter" id="contact">
-
-    <div class="section-title">
-        <h2>Join Our Beauty Club</h2>
-        <p>Subscribe for updates, offers and new arrivals.</p>
-    </div>
-
-    <form id="subscribeForm">
-        <input type="email" placeholder="Enter your email" required>
-        <button type="submit">Subscribe</button>
+    <form class="nl subscribe">
+      <input type="email" placeholder="Enter your email" required aria-label="Email">
+      <input type="tel" placeholder="Enter your contact" required aria-label="Phone">
+      <button class="btn light" type="submit">Submit</button>
     </form>
+  </section>
+</main>
 
-</section>
+<!-- ================= SHOP ================= -->
+<main class="page" id="p-shop">
+  <div class="page-hero"><h1>Shop</h1><p>Skincare, jewellery, sun protection and makeup, all in one place</p></div>
+  <section>
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search products..." aria-label="Search products">
+        <select id="sort" aria-label="Sort products">
+          <option value="">Sort</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="products" id="grid"></div>
+  </section>
+</main>
 
-<!-- FOOTER -->
+<!-- ================= ABOUT ================= -->
+<main class="page" id="p-about">
+  <div class="page-hero"><h1>About GlowNest</h1><p>Beauty and self-care, made simple</p></div>
+  <section class="light">
+    <div class="split">
+      <img class="pic" src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=900" data-cat="Skincare" alt="GlowNest collection">
+      <div class="reveal">
+        <h2>Welcome to GlowNest</h2>
+        <p>GlowNest is your favourite destination for beauty and self-care. We bring together skincare, cosmetics, sunscreen and stylish jewellery in one beautiful place.</p>
+        <p>Our mission is to help everyone feel confident, beautiful and special every day.</p>
+        <a href="#/shop" class="btn">Explore Products</a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-title reveal"><h2>Meet the Owner</h2><p>The person behind GlowNest</p></div>
+    <div class="owner reveal">
+      <img data-owner-img alt="Owner profile photo">
+      <div>
+        <h3 data-owner="name"></h3>
+        <div class="role" data-owner="role"></div>
+        <p data-owner="bio"></p>
+        <ul class="facts">
+          <li>✉ <span data-owner="email"></span></li>
+          <li>☎ <span data-owner="phone"></span></li>
+          <li>🕒 <span data-owner="hours"></span></li>
+          <li>📍 <span data-owner="address"></span></li>
+        </ul>
+        <p style="margin-top:16px"><a href="#/contact" class="btn">Send a message</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="light">
+    <div class="section-title reveal"><h2>What We Stand For</h2></div>
+    <div class="values">
+      <div class="card reveal"><h3>Honest products</h3><p class="sub">We only sell what we would use ourselves, with clear descriptions and fair prices.</p></div>
+      <div class="card reveal"><h3>Care in every order</h3><p class="sub">Each parcel is packed by hand and delivered with care.</p></div>
+      <div class="card reveal"><h3>Real support</h3><p class="sub">Questions about a product or an order? Send a query and we reply personally.</p></div>
+    </div>
+  </section>
+  <section class="dark">
+    <div class="stats reveal">
+      <div><b data-n="1200">0</b>Happy customers</div><div><b data-n="12">0</b>Products</div><div><b data-n="4">0</b>Categories</div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CONTACT ================= -->
+<main class="page" id="p-contact">
+  <div class="page-hero"><h1>Contact Us</h1><p>We would love to hear from you</p></div>
+  <section>
+    <div class="contact">
+      <div class="card">
+        <h3>Ask us anything</h3>
+        <p class="sub">Send a query and we'll reply. Logged-in customers can see replies in their account.</p>
+        <form id="queryForm">
+          <input name="name" placeholder="Your name" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <select name="topic"><option>Product question</option><option>Order help</option><option>Payment issue</option><option>Other</option></select>
+          <textarea name="msg" rows="4" placeholder="Write your message" required></textarea>
+          <button class="btn" type="submit">Send query</button>
+        </form>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:30px">
+          <h3>Visit or call</h3>
+          <ul class="facts">
+            <li>✉ <span data-owner="email"></span></li>
+            <li>☎ <span data-owner="phone"></span></li>
+            <li>🕒 <span data-owner="hours"></span></li>
+            <li>📍 <span data-owner="address"></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Join Our Beauty Club</h3>
+          <p class="sub">Subscribe for updates, offers and new arrivals.</p>
+          <form class="subscribe">
+            <input type="email" placeholder="Enter your email" required>
+            <input type="tel" placeholder="Enter your contact" required>
+            <button type="submit" class="btn">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= ACCOUNT (customer + admin) ================= -->
+<main class="page" id="p-account">
+  <section style="min-height:70vh"><div class="panel" id="dashBody"></div></section>
+</main>
+
 <footer>
-    <h2 class="logo" style="color:white">GlowNest.</h2>
-    <p>Beauty • Skincare • Jewellery • Cosmetics</p>
-    <p>© 2026 GlowNest. All Rights Reserved.</p>
+  <div class="fgrid">
+    <div><div class="logo" style="color:#fff">GlowNest.</div><p>Beauty • Skincare • Jewellery • Cosmetics<br>Feel confident, beautiful and special every day.</p></div>
+    <div><h4>Explore</h4><a href="#/home">Home</a><a href="#/shop">Shop</a><a href="#/about">About</a><a href="#/contact">Contact</a></div>
+    <div><h4>Get in touch</h4><p><span data-owner="email"></span><br><span data-owner="phone"></span><br><span data-owner="hours"></span></p></div>
+  </div>
+  <p class="copy">© 2026 GlowNest. All Rights Reserved.</p>
 </footer>
 
-<!-- JQUERY -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- cart drawer -->
+<div class="shade drawer" id="cartM"><div class="box"><button class="x" data-close aria-label="Close">×</button><h2>Your cart</h2><div class="items" id="cartItems"></div><div class="sum" id="cartSum"></div></div></div>
+
+<!-- login / register -->
+<div class="shade" id="authM"><div class="box"><button class="x" data-close aria-label="Close">×</button>
+  <div class="tabs"><button class="on" data-auth="login">Login</button><button data-auth="register">Create account</button></div>
+  <form id="authForm">
+    <div id="nameWrap" style="display:none"><label>Full name</label><input id="aName"></div>
+    <label>Email</label><input id="aEmail" type="email" required>
+    <label>Password</label><input id="aPass" type="password" minlength="6" required>
+    <div class="msg" id="authMsg"></div>
+    <button class="btn" style="width:100%;margin-top:8px" id="authGo">Login</button>
+  </form>
+  <div class="note">Demo admin: admin@glownest.com / admin123</div>
+</div></div>
+
+<!-- checkout -->
+<div class="shade" id="payM"><div class="box"><button class="x" data-close aria-label="Close">×</button><div id="payBody"></div></div></div>
+
+<div id="toasts" aria-live="polite"></div>
+<button id="top" aria-label="Back to top">↑</button>
 
 <script>
-$(document).ready(function() {
+/* ===== EDIT YOUR OWNER / SHOP DETAILS HERE ===== */
+const OWNER={
+  name:'Anita Rai',
+  role:'Founder & Owner, GlowNest',
+  img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600', // replace with your photo link, or a file like 'owner.jpg'
+  bio:'I started GlowNest because I wanted honest, beautiful products that are easy to find and fairly priced. Every item in our shop is picked by hand, tested on my own routine first, and chosen to help you feel confident every day.',
+  email:'hello@glownest.com',
+  phone:'+977 98XXXXXXXX',
+  hours:'Sun – Fri, 10 AM – 7 PM',
+  address:'Your shop address here'
+};
 
-    let cart = 0;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DB={get(k,d){try{const v=localStorage.getItem('gn3_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gn3_'+k,JSON.stringify(v))}catch(e){toast('Storage is full. Use a smaller image.')}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'Rs. '+Number(n).toLocaleString('en-IN');
+const U='https://images.unsplash.com/';
+const CATS=['Skincare','Jewellery','Sunscreen','Makeup'];
+const FB={Skincare:U+'photo-1608248543803-ba4f8c70ae0b?w=600',Jewellery:U+'photo-1617038220319-276d3cfab638?w=600',Sunscreen:U+'photo-1556229010-6c3f2c9ca5f8?w=600',Makeup:U+'photo-1596462502278-27bfdc403348?w=600'};
+const initials=OWNER.name.split(' ').map(w=>w[0]).join('').slice(0,2);
+const AVATAR='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#b5606a"/><text x="100" y="125" font-size="80" fill="#fff" text-anchor="middle" font-family="Georgia">${initials}</text></svg>`);
+// if an image fails to load, show a fallback instead of a broken icon
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&!i.dataset.f){i.dataset.f=1;i.src=i.dataset.fb||FB[i.dataset.cat]||FB.Skincare}},true);
 
-    // Add to cart
-    $(".add-btn").click(function() {
+/* ---------- state ---------- */
+const P=(id,name,desc,price,cat,img)=>({id,name,desc,price,cat,img:U+img+'?w=600'});
+let products=DB.get('products',[
+ P(1,'Face Serum','Hydrating skincare serum',850,'Skincare','photo-1608248543803-ba4f8c70ae0b'),
+ P(2,'Golden Earrings','Elegant fashion jewellery',1200,'Jewellery','photo-1617038220319-276d3cfab638'),
+ P(3,'Sun Cream SPF 50','Daily sun protection',650,'Sunscreen','photo-1556229010-6c3f2c9ca5f8'),
+ P(4,'Makeup Kit','Beautiful makeup collection',1500,'Makeup','photo-1596462502278-27bfdc403348'),
+ P(5,'Vitamin C Glow Serum','Brightens dull, tired skin',990,'Skincare','photo-1571781926291-c477ebfd024b'),
+ P(6,'Aloe Hydra Gel Cream','Light daily moisturiser',520,'Skincare','photo-1596755389378-c31d21fd1273'),
+ P(7,'Pearl Drop Necklace','Classic pearl pendant',1650,'Jewellery','photo-1515562141207-7a88fb7ce338'),
+ P(8,'Rose Gold Ring Set','Set of 3 stackable rings',980,'Jewellery','photo-1605100804763-247f67b3557e'),
+ P(9,'Matte Lipstick Duo','Two long-wear shades',740,'Makeup','photo-1586495777744-4413f21062fa'),
+ P(10,'Makeup Brush Set','8 soft brushes with pouch',1100,'Makeup','photo-1522335789203-aabd1fc54bc9'),
+ P(11,'Sunscreen Gel SPF 30','Light, non-greasy finish',590,'Sunscreen','photo-1532413992378-f169ac26fff0'),
+ P(12,'Glow Face Mask','Weekly deep-hydration mask',450,'Skincare','photo-1570172619644-dfd03ed5d881')
+]);
+let users=DB.get('users',[{name:'GlowNest Admin',email:'admin@glownest.com',pass:'admin123',role:'admin'}]);
+let orders=DB.get('orders',[]),queries=DB.get('queries',[]);
+let cart=DB.get('cart',{}),me=DB.get('me',null);
+const wishKey=()=>'wish_'+(me?me.email:'guest');
+let wish=DB.get(wishKey(),[]);
+const save=()=>{DB.set('products',products);DB.set('users',users);DB.set('orders',orders);DB.set('queries',queries);DB.set('cart',cart)};
+let page='home',shopCat='All',acctTab='';
 
-        cart++;
+/* fill owner details everywhere */
+$$('[data-owner]').forEach(el=>el.textContent=OWNER[el.dataset.owner]);
+$$('img[data-owner-img]').forEach(i=>{i.dataset.fb=AVATAR;i.src=OWNER.img});
 
-        $("#cartCount").text(cart);
+/* ---------- ui helpers ---------- */
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;$('#toasts').append(e);setTimeout(()=>{e.style.opacity=0;e.style.transition='opacity .4s';setTimeout(()=>e.remove(),400)},2400)}
+function open(id){$(id).classList.add('open');document.body.classList.add('lock')}
+function close(id){if(id)$(id).classList.remove('open');else $$('.shade').forEach(s=>s.classList.remove('open'));if(!$('.shade.open'))document.body.classList.remove('lock')}
+$$('.shade').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.hasAttribute('data-close'))close('#'+s.id)}));
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('click',e=>{const b=e.target.closest('.btn,.add-btn,.cart,.ghost');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),p=document.createElement('span');p.className='ripple';p.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.append(p);setTimeout(()=>p.remove(),600)});
 
-        let productName = $(this)
-            .closest(".product")
-            .find("h3")
-            .text();
+/* ---------- smooth scrolling + scroll effects ---------- */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function glide(y){if(reduce)return scrollTo(0,y);const s=scrollY,d=y-s,t=800,t0=performance.now();const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;(function f(n){const p=Math.min((n-t0)/t,1);scrollTo(0,s+d*ease(p));if(p<1)requestAnimationFrame(f)})(t0)}
+$('#top').onclick=()=>glide(0);
+let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const h=document.documentElement,y=scrollY,hi=$('#heroImg');$('#progress').style.width=(y/Math.max(1,h.scrollHeight-innerHeight)*100)+'%';$('#hdr').classList.toggle('small',y>60);$('#top').classList.toggle('show',y>500);if(hi&&page==='home'&&!reduce&&y<800)hi.style.transform=`translateY(${y*.08}px)`;ticking=false})},{passive:true});
+function count(root){root.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(now){const p=Math.min((now-t0)/1200,1);el.textContent=Math.round(n*p)+(n>=100&&p===1?'+':'');if(p<1)requestAnimationFrame(f)})(t0)})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector('[data-n]'))count(e.target);io.unobserve(e.target)}}),{threshold:.2});
+$$('.reveal').forEach(e=>io.observe(e));
 
-        alert(productName + " added to your cart!");
-    });
+/* ---------- router (pages inside one file) ---------- */
+const PAGES={home:'GlowNest - Beauty & Cosmetics',shop:'Shop - GlowNest',about:'About - GlowNest',contact:'Contact - GlowNest',account:'My Account - GlowNest'};
+function route(){
+  const [r,a]=(location.hash.replace(/^#\/?/,'')||'home').split('/');
+  page=PAGES[r]?r:'home';
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+page));
+  document.title=PAGES[page];
+  if(page==='shop'){const c=decodeURIComponent(a||'');shopCat=CATS.includes(c)?c:'All';chips();drawShop()}
+  if(page==='home')drawFeatured();
+  if(page==='contact')prefill();
+  if(page==='account'){acctTab=a||'';dashPage()}
+  syncUI();scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+function syncUI(){
+  $$('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.r===page));
+  $('#acctLink').style.display=me?'':'none';
+  $('#acctLink').textContent=me&&me.role==='admin'?'Admin panel':'My account';
+  $('#acctBtn').textContent=me?'Logout':'Login';   // Login becomes Logout in the same spot
+}
+function rerender(){if(page==='home')drawFeatured();if(page==='shop')drawShop()}
 
-    // Newsletter subscription
-    $("#subscribeForm").submit(function(e) {
-
-        e.preventDefault();
-
-        alert("Thank you for subscribing to GlowNest!");
-
-        $(this)[0].reset();
-    });
-
-    // Smooth scrolling
-    $('a[href^="#"]').click(function(e) {
-
-        let target = $(this).attr("href");
-
-        if ($(target).length) {
-            e.preventDefault();
-
-            $("html, body").animate({
-                scrollTop: $(target).offset().top - 80
-            }, 700);
-        }
-    });
-
+/* ---------- product cards ---------- */
+const card=(p,i)=>`<div class="product" style="animation-delay:${i*50}ms"><span class="tag">${esc(p.cat)}</span>
+ <button class="heart ${wish.includes(p.id)?'on':''}" data-w="${p.id}" aria-label="Wishlist">${wish.includes(p.id)?'♥':'♡'}</button>
+ <img src="${esc(p.img)}" data-cat="${esc(p.cat)}" alt="${esc(p.name)}" loading="lazy">
+ <div class="product-info"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="price">${rs(p.price)}</div><button class="add-btn" data-add="${p.id}">Add to Cart</button></div></div>`;
+const draw=(el,l)=>el.innerHTML=l.length?l.map(card).join(''):'<div class="empty">No products match your search. Try another category or keyword.</div>';
+const drawFeatured=()=>draw($('#featured'),products.slice(0,8));
+function chips(){$('#chips').innerHTML=['All',...CATS].map(c=>`<button class="chip ${c===shopCat?'on':''}" data-c="${c}">${c}</button>`).join('')}
+function drawShop(){
+  const q=$('#q').value.trim().toLowerCase(),s=$('#sort').value;
+  let l=products.filter(p=>(shopCat==='All'||p.cat===shopCat)&&(p.name+p.desc+p.cat).toLowerCase().includes(q));
+  if(s==='lo')l.sort((a,b)=>a.price-b.price);if(s==='hi')l.sort((a,b)=>b.price-a.price);if(s==='az')l.sort((a,b)=>a.name.localeCompare(b.name));
+  $('#count').textContent=l.length+' product'+(l.length===1?'':'s');draw($('#grid'),l)
+}
+$('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;shopCat=b.dataset.c;chips();drawShop()};
+$('#q').oninput=drawShop;$('#sort').onchange=drawShop;
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'),w=e.target.closest('[data-w]');
+  if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;save();renderCart();toast(products.find(p=>p.id==id).name+' added to cart');$('#cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:350})}
+  if(w){const id=+w.dataset.w;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];DB.set(wishKey(),wish);rerender()}
 });
-</script>
 
+/* ---------- cart ---------- */
+const cartLines=()=>Object.keys(cart).map(id=>({p:products.find(p=>p.id==id),n:cart[id]})).filter(x=>x.p);
+const totals=()=>{const sub=cartLines().reduce((s,x)=>s+x.p.price*x.n,0),ship=sub&&sub<2000?100:0;return{sub,ship,total:sub+ship}};
+function renderCart(){
+  const l=cartLines();$('#cartCount').textContent=l.reduce((s,x)=>s+x.n,0);
+  $('#cartItems').innerHTML=l.length?l.map(x=>`<div class="line"><img src="${esc(x.p.img)}" data-cat="${esc(x.p.cat)}" alt=""><div class="m">${esc(x.p.name)}<br><small>${rs(x.p.price)}</small>
+   <div class="qty"><button data-q="${x.p.id}" data-d="-1">−</button>${x.n}<button data-q="${x.p.id}" data-d="1">+</button></div></div><button class="x" data-rm="${x.p.id}" aria-label="Remove">×</button></div>`).join(''):'<p class="center" style="color:#65504f;padding:40px 0">Your cart is empty. Add something you love.</p>';
+  const t=totals();
+  $('#cartSum').innerHTML=l.length?`<div><span>Subtotal</span><span>${rs(t.sub)}</span></div><div><span>Delivery</span><span>${t.ship?rs(t.ship):'Free'}</span></div><div class="t"><span>Total</span><span>${rs(t.total)}</span></div><p style="font-size:12px;color:#65504f">Free delivery over Rs. 2,000</p><button class="btn" style="width:100%;margin-top:8px" id="goPay">Checkout</button>`:'';
+}
+$('#cartBtn').onclick=()=>open('#cartM');
+$('#cartM').addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+  if(q){const id=q.dataset.q;cart[id]+=+q.dataset.d;if(cart[id]<1)delete cart[id];save();renderCart()}
+  if(r){delete cart[r.dataset.rm];save();renderCart()}
+  if(e.target.id==='goPay'){close('#cartM');if(me)checkout();else{authMode('login');open('#authM');toast('Please log in to place your order')}}
+});
+
+/* ---------- checkout + payment (demo) ---------- */
+function checkout(){
+  const t=totals();
+  $('#payBody').innerHTML=`<h2>Checkout</h2><form id="payForm">
+   <label>Full name</label><input name="name" value="${esc(me.name)}" required>
+   <label>Phone</label><input name="phone" type="tel" required>
+   <label>Delivery address</label><input name="addr" placeholder="City, area, landmark" required>
+   <label>Payment method</label>
+   <div class="pay"><label><input type="radio" name="pm" value="eSewa" checked> eSewa</label><label><input type="radio" name="pm" value="Khalti"> Khalti</label><label><input type="radio" name="pm" value="Card"> Card</label><label><input type="radio" name="pm" value="Cash on Delivery"> Cash on delivery</label></div>
+   <div id="cardBox" style="display:none"><input name="cn" placeholder="Card number" inputmode="numeric" maxlength="19"><div class="row"><input name="ce" placeholder="MM/YY" maxlength="5"><input name="cv" placeholder="CVV" maxlength="4" type="password"></div></div>
+   <div class="note">Demo mode: no real money moves. Connect a real gateway on your server before going live.</div>
+   <div class="sum"><div class="t"><span>Pay now</span><span>${rs(t.total)}</span></div></div>
+   <div class="msg" id="payMsg"></div><button class="btn" style="width:100%;margin-top:8px">Place order</button></form>`;
+  open('#payM');
+  $$('#payForm [name=pm]').forEach(r=>r.onchange=()=>$('#cardBox').style.display=r.value==='Card'&&r.checked?'block':'none');
+  $('#payForm [name=cn]').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();
+  $('#payForm [name=ce]').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v};
+  $('#payForm').onsubmit=ev=>{ev.preventDefault();const f=new FormData(ev.target),pm=f.get('pm');
+    if(pm==='Card'&&(f.get('cn').replace(/\s/g,'').length!==16||!/^\d\d\/\d\d$/.test(f.get('ce'))||f.get('cv').length<3)){$('#payMsg').textContent='Check your card number, expiry (MM/YY) and CVV.';return}
+    $('#payBody').innerHTML=`<div class="center"><div class="spin"></div><h2>${pm==='Cash on Delivery'?'Confirming order':'Connecting to '+pm}...</h2><p style="color:#65504f;font-size:13px">Please don't close this window.</p></div>`;
+    /* REAL GATEWAY: send the order to your server here, redirect to eSewa / Khalti / card checkout, and confirm payment on the callback. */
+    setTimeout(()=>{
+      const o={id:'GN'+Date.now().toString().slice(-6),email:me.email,name:f.get('name'),phone:f.get('phone'),addr:f.get('addr'),items:cartLines().map(x=>({name:x.p.name,n:x.n,price:x.p.price})),total:t.total,pay:pm,paid:pm!=='Cash on Delivery',status:'Pending',date:new Date().toLocaleDateString()};
+      orders.unshift(o);cart={};save();renderCart();
+      $('#payBody').innerHTML=`<div class="center"><div style="font-size:46px">🎉</div><h2>Order placed!</h2><p style="color:#65504f;margin-bottom:14px">Order <b>${o.id}</b> · ${rs(o.total)}<br>${o.paid?'Paid with '+pm:'Pay in cash on delivery'}</p><a class="btn" href="#/account/orders" id="seeOrders">View my orders</a></div>`;
+      $('#seeOrders').onclick=()=>close('#payM');
+    },1800);
+  };
+}
+
+/* ---------- auth ---------- */
+let mode='login';
+function authMode(m){mode=m;$$('[data-auth]').forEach(b=>b.classList.toggle('on',b.dataset.auth===m));$('#nameWrap').style.display=m==='register'?'block':'none';$('#authGo').textContent=m==='login'?'Login':'Create account';$('#authMsg').textContent=''}
+$$('[data-auth]').forEach(b=>b.onclick=()=>authMode(b.dataset.auth));
+$('#authForm').onsubmit=e=>{e.preventDefault();
+  const em=$('#aEmail').value.trim().toLowerCase(),pw=$('#aPass').value;
+  if(mode==='register'){
+    if(users.some(u=>u.email===em))return $('#authMsg').textContent='That email already has an account. Try logging in.';
+    users.push({name:$('#aName').value.trim()||'Customer',email:em,pass:pw,role:'customer'});save();
+  }
+  const u=users.find(u=>u.email===em&&u.pass===pw);
+  if(!u)return $('#authMsg').textContent='Email or password is incorrect.';
+  me={name:u.name,email:u.email,role:u.role};DB.set('me',me);wish=DB.get(wishKey(),[]);
+  e.target.reset();close('#authM');route();toast('Welcome, '+u.name.split(' ')[0]+'!');
+};
+function logout(){me=null;DB.set('me',null);wish=DB.get(wishKey(),[]);toast('Logged out');if(page==='account')location.hash='#/home';else route()}
+$('#acctBtn').onclick=()=>me?logout():(authMode('login'),open('#authM'));
+
+/* ---------- dashboards (customer + admin) ---------- */
+function dash(t){const admin=me.role==='admin';
+  const tabs=admin?[['overview','Overview'],['add','Add product'],['products','Products'],['orders','Orders'],['queries','Queries']]:[['orders','My orders'],['wish','Wishlist'],['queries','My queries'],['profile','Profile']];
+  if(!tabs.some(x=>x[0]===t))t=tabs[0][0];
+  $('#dashBody').innerHTML=`<h2>${admin?'Admin dashboard':'Hello, '+esc(me.name.split(' ')[0])}</h2><div class="tabs">${tabs.map(([k,v])=>`<button data-t="${k}" class="${k===t?'on':''}">${v}</button>`).join('')}</div><div id="pane"></div>`;
+  panes[t]();
+}
+const stat=['Pending','Confirmed','Shipped','Delivered','Cancelled'];
+const orderRow=(o,admin)=>`<tr><td><b>${o.id}</b><br>${o.date}</td><td>${o.items.map(i=>esc(i.name)+' ×'+i.n).join('<br>')}${admin?`<br><small>${esc(o.name)} · ${esc(o.phone)}<br>${esc(o.addr)}</small>`:''}</td><td>${rs(o.total)}<br><span class="pill ${o.paid?'ok':''}">${o.paid?'Paid':'COD'} · ${esc(o.pay)}</span></td><td>${admin?`<select data-st="${o.id}">${stat.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="pill">${o.status}</span>`}</td></tr>`;
+const table=(h,r)=>`<div style="overflow-x:auto"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r}</table></div>`;
+const thumb=p=>`<img src="${esc(p.img)}" data-cat="${esc(p.cat)}" width="46" height="46" style="border-radius:6px;object-fit:cover" alt="">`;
+const panes={
+  overview(){const rev=orders.filter(o=>o.status!=='Cancelled').reduce((s,o)=>s+o.total,0);
+    $('#pane').innerHTML=`<div class="kpis"><div class="kpi"><b>${rs(rev)}</b>Revenue</div><div class="kpi"><b>${orders.length}</b>Orders</div><div class="kpi"><b>${products.length}</b>Products</div><div class="kpi"><b>${users.filter(u=>u.role!=='admin').length}</b>Customers</div><div class="kpi"><b>${queries.filter(q=>!q.reply).length}</b>Open queries</div></div><h3 style="margin:10px 0">Latest orders</h3>${orders.length?table(['Order','Items','Total','Status'],orders.slice(0,5).map(o=>orderRow(o,true)).join('')):'<p style="color:#65504f">No orders yet.</p>'}`},
+  add(){$('#pane').innerHTML=`<form id="addForm"><div class="row"><div style="flex:2"><label>Product name</label><input name="name" required></div><div style="flex:1"><label>Price (Rs.)</label><input name="price" type="number" min="1" required></div></div>
+    <label>Category</label><select name="cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select>
+    <label>Short description</label><input name="desc" required>
+    <label>Image link</label><input name="img" type="url" placeholder="https://...">
+    <label>Or upload an image</label><input name="file" type="file" accept="image/*">
+    <div class="msg" id="addMsg"></div><button class="btn" style="margin-top:10px">Add product</button></form>`;
+    $('#addForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);let img=f.get('img');const file=f.get('file');
+      if(file&&file.size)img=await shrink(file);
+      if(!img)return $('#addMsg').textContent='Add an image link or upload a photo.';
+      products.push({id:Date.now(),name:f.get('name'),desc:f.get('desc'),price:+f.get('price'),cat:f.get('cat'),img});save();toast('Product added to the shop');e.target.reset()}},
+  products(){$('#pane').innerHTML=table(['','Product','Price',''],products.map(p=>`<tr><td>${thumb(p)}</td><td>${esc(p.name)}<br><small>${esc(p.cat)}</small></td><td><input type="number" value="${p.price}" data-pr="${p.id}" style="width:100px"></td><td><button class="ghost sm" data-del="${p.id}">Delete</button></td></tr>`).join(''))},
+  orders(){const admin=me.role==='admin',l=admin?orders:orders.filter(o=>o.email===me.email);
+    $('#pane').innerHTML=l.length?table(['Order','Items','Total','Status'],l.map(o=>orderRow(o,admin)).join('')):'<p style="color:#65504f">No orders yet. Your first order will appear here.</p>'},
+  wish(){const l=products.filter(p=>wish.includes(p.id));$('#pane').innerHTML=l.length?table(['','Product','Price',''],l.map(p=>`<tr><td>${thumb(p)}</td><td>${esc(p.name)}</td><td>${rs(p.price)}</td><td><button class="btn sm" data-wadd="${p.id}">Add to cart</button></td></tr>`).join('')):'<p style="color:#65504f">Tap the heart on any product to save it here.</p>'},
+  queries(){const admin=me.role==='admin',l=admin?queries:queries.filter(q=>q.email===me.email);
+    $('#pane').innerHTML=l.length?l.map(q=>`<div class="card" style="margin-bottom:12px"><b>${esc(q.topic)}</b> <span class="pill">${q.reply?'Answered':'Open'}</span><p style="font-size:13px;margin-top:6px">${esc(q.msg)}</p><small style="color:#65504f">${admin?esc(q.name)+' · '+esc(q.email)+' · ':''}${q.date}</small>${q.reply?`<div class="reply"><b>GlowNest:</b> ${esc(q.reply)}</div>`:''}${admin&&!q.reply?`<div class="row" style="margin-top:8px"><input placeholder="Write a reply" id="r${q.id}"><button class="btn sm" data-rep="${q.id}">Reply</button></div>`:''}</div>`).join(''):'<p style="color:#65504f">No queries yet.'+(admin?'':' Use the Contact page to ask us anything.')+'</p>'},
+  profile(){$('#pane').innerHTML=`<p><b>${esc(me.name)}</b><br>${esc(me.email)}</p><p style="margin:12px 0;color:#65504f">${orders.filter(o=>o.email===me.email).length} orders · ${wish.length} wishlist items</p><button class="btn" id="logout2">Log out</button>`}
+};
+function shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,600/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)})}
+function dashPage(){
+  if(!me){$('#dashBody').innerHTML='<div class="center"><h2>Please log in</h2><p style="color:#65504f;margin-bottom:16px">Log in to see your orders, wishlist and queries.</p><button class="btn" id="needLogin">Login</button></div>';$('#needLogin').onclick=()=>{authMode('login');open('#authM')};return}
+  dash(acctTab||(me.role==='admin'?'overview':'orders'));
+}
+$('#dashBody').addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.t){acctTab=t.dataset.t;dash(acctTab)}
+  if(t.dataset.del&&confirm('Delete this product?')){products=products.filter(p=>p.id!=t.dataset.del);delete cart[t.dataset.del];save();renderCart();panes.products()}
+  if(t.dataset.wadd){cart[t.dataset.wadd]=(cart[t.dataset.wadd]||0)+1;save();renderCart();toast('Added to cart')}
+  if(t.dataset.rep){const v=$('#r'+t.dataset.rep).value.trim();if(!v)return;queries.find(q=>q.id==t.dataset.rep).reply=v;save();toast('Reply sent');panes.queries()}
+  if(t.id==='logout2')logout();
+});
+$('#dashBody').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.st){orders.find(o=>o.id===t.dataset.st).status=t.value;save();toast('Order '+t.dataset.st+' is now '+t.value)}
+  if(t.dataset.pr){const p=products.find(p=>p.id==t.dataset.pr);p.price=Math.max(1,+t.value||p.price);save();toast('Price updated')}
+});
+
+/* ---------- contact: queries + newsletter ---------- */
+function prefill(){const f=$('#queryForm');if(f&&me){f.name.value=me.name;f.email.value=me.email}}
+$('#queryForm').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+  queries.unshift({id:Date.now(),name:f.name,email:f.email.toLowerCase(),topic:f.topic,msg:f.msg,date:new Date().toLocaleDateString(),reply:''});save();e.target.reset();toast('Query sent. We will reply soon.');prefill()};
+$$('.subscribe').forEach(f=>f.onsubmit=e=>{e.preventDefault();toast('Thank you for subscribing to GlowNest!');e.target.reset()});
+
+/* ---------- start ---------- */
+renderCart();route();
+</script>
 </body>
 </html>
