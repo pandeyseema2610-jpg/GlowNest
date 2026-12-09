@@ -1,2 +1,2 @@
-# Easy-finds
+# Glownest
 cosmetics item 
